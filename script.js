@@ -180,14 +180,13 @@ document.body.appendChild(pop);
 return pop;
 }
 var bArr=document.getElementById('b-arrival'),bDep=document.getElementById('b-departure');
-// The booking bar hands the chosen dates to the Rumo widget (embed.js reads
-// data-checkin/data-checkout when the button is clicked). Without both dates
-// the widget opens on its own search step.
+// The booking bar puts the chosen dates in the link to book.carltongent.be,
+// which opens straight on the search for those dates. Without both dates the
+// booking page opens on its own search step.
 function syncBookDates(){
 var btn=document.querySelector('.btn-book-bar');if(!btn)return;
-var ci=bArr.dataset.iso||'',co=bDep.dataset.iso||'';
-if(ci&&co&&co>ci){btn.setAttribute('data-checkin',ci);btn.setAttribute('data-checkout',co)}
-else{btn.removeAttribute('data-checkin');btn.removeAttribute('data-checkout')}
+var ci=bArr.dataset.iso||'',co=bDep.dataset.iso||'',base='https://book.carltongent.be';
+btn.href=(ci&&co&&co>ci)?base+'/?checkin='+ci+'&checkout='+co:base;
 }
 bArr.addEventListener('click',function(){
 buildCal(bArr,function(d){
